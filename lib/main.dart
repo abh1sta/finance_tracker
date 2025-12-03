@@ -4,7 +4,7 @@ import 'package:finance_tracker/dashboard_page.dart';
 import 'package:finance_tracker/pengeluaran_page.dart';
 import 'package:finance_tracker/pemasukan_page.dart';
 import 'package:finance_tracker/saldo_page.dart';
-import 'package:finance_tracker/riwayat_pengeluaran.dart'; // ⭐ WAJIB
+import 'package:finance_tracker/riwayat_pengeluaran.dart';
 
 void main() {
   runApp(const MyApp());
@@ -18,6 +18,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Aplikasi Keuangan',
+
       theme: ThemeData(
         scaffoldBackgroundColor: Colors.white,
         appBarTheme: const AppBarTheme(
@@ -32,15 +33,16 @@ class MyApp extends StatelessWidget {
         ),
       ),
 
-      initialRoute: '/',
+      // StartScreen di home 
+      home: const StartScreen(),
 
+      // Route lengkap:
       routes: {
-        '/': (context) => const StartScreen(),
         '/dashboard': (context) => const DashboardPage(),
         '/saldo': (context) => const TotalSaldoPage(),
         '/pengeluaran': (context) => const PengeluaranPage(),
         '/pemasukan': (context) => const PemasukanPage(),
-        // '/riwayat_pengeluaran': (context) => const RiwayatPengeluaranPage(),
+        '/riwayat_pengeluaran': (context) => const RiwayatPengeluaranPage(),
       },
     );
   }
